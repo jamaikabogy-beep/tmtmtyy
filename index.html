@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الورد للورد 🌹🩷</title>
+    <style>
+        :root {
+            --baby-pink: #f4c2c2;
+            --white: #ffffff;
+            --dark-pink: #ff91a4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #fff0f5; 
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            cursor: crosshair;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #d63384;
+            margin-top: 20px;
+            text-align: center;
+            padding: 0 10px;
+            z-index: 5;
+        }
+
+        /* الزرار المطور بمواصفاتك */
+        #main-btn {
+            position: absolute;
+            bottom: 50px;
+            z-index: 100;
+            background-color: var(--baby-pink);
+            color: #5d5d5d;
+            border: none;
+            padding: 18px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            outline: none;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* ينور أبيض لما تقرب منه */
+        #main-btn:hover {
+            background-color: var(--white);
+            color: var(--dark-pink);
+            box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.9);
+            transform: translateY(-5px);
+        }
+
+        /* تأثير النور القوي (Glow) لما تدوس عليه */
+        #main-btn:active {
+            transform: scale(0.95);
+            animation: pulse-white 0.6s forwards;
+        }
+
+        @keyframes pulse-white {
+            0% { box-shadow: 0 0 0px var(--white); }
+            50% { box-shadow: 0 0 50px 25px var(--white); }
+            100% { box-shadow: 0 0 15px var(--baby-pink); }
+        }
+
+        /* تنسيق الورد والرسائل */
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            user-select: none;
+            animation: grow 0.5s ease-out;
+            pointer-events: none;
+        }
+
+        .message-tag {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #d63384;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        @keyframes grow {
+            0% { transform: scale(0) rotate(0deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        /* شاشة الفيديو المنبثقة */
+        #video-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 240, 245, 0.95);
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>كل دوسه علي الشاشه بحبك فيها اكتر من اللي قبلها 💗🫂</h2>
+    
+    <button id="main-btn">دوسي هنا يا نن عين قلب بابا من جوا 🌚💗</button>
+
+    <div id="video-overlay">
+        <h3 style="color: #d63384;">عشان تعرفي غلاوتك عندي 🎥💗</h3>
+        <iframe width="100%" height="315" 
+            src="https://www.youtube.com/embed/h1zpQUCaVnA" 
+            frameborder="0" allowfullscreen>
+        </iframe> 
+        <button class="close-btn" onclick="closeVideo()">ارجعي للورد تاني 🌸</button>
+    </div>
+
+    <script>
+        const flowers = ['🌸', '🌹', '🌷', '🌺', '💐', '💗', '🧸' , '😘' , '🫂', '💕', '🌚', '💖', '👸', '😍'];
+        const messages = [
+            "حقك عليا يا بنوتي", "مقدرش على زعلك", "إنتي الدنيا وما فيها",
+            "بعثقكك موووت يا قلبي", "متزعليش مني يا ست البنات", "انتي حته مني",
+            "أنا آثف يا نن عيني", "انتي روح قلبي", "انتي معشوقتي", "انتي نبض قلبي",
+            "بموت فيكي يا حبيبت قلب بابا من جوا", "متزعليش مني انا بحبك",
+            "بعشقك اوي يا كوتي", "انتي حبيبت جورج", "ماي فيوتشر وايف اي لاف يوو",
+            "انا اثف يا نور عيني", "عمرك م هونتي عليا يا قلب با بابا", "انتي حياتي كلها",
+            "انتي طيبه اوي ", "انتي جميله موووت", "انتي ماما روح قلبي",
+            "انتي صديقتي الصدوقهه", "انتي حبيبت عمري اللي فات و اللي جاي",
+            "يا بختي بيكي بجد يا لالا يا بنوتي", "عقبال م اثلبك اللبن بليل يا حياتي انتي",
+            "هتبقي مراتي يا عيون جوجتك", "انتي حبي الاول و الاخير ",
+            "هاخك ف حضني", "وحشتيني اوي اوي اوي", "بحبككك", "بموت فيكييي",
+            "بعشقكك", "بدمنك", "بعشق ترا رجليكي يا حياتي", "انتي ملكه"
+        ];
+
+        // منطق ظهور الورد عند الضغط في أي مكان
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'main-btn' || e.target.closest('#video-overlay')) return;
+
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = (e.clientX - 20) + 'px';
+            flower.style.top = (e.clientY - 20) + 'px';
+            document.body.appendChild(flower);
+
+            const tag = document.createElement('div');
+            tag.className = 'message-tag';
+            tag.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+            tag.style.left = (e.clientX + 20) + 'px';
+            tag.style.top = (e.clientY + 10) + 'px';
+            document.body.appendChild(tag);
+
+            setTimeout(() => {
+                tag.style.opacity = '0';
+                tag.style.transition = '2s';
+                flower.style.opacity = '0';
+                flower.style.transition = '2s';
+                setTimeout(() => { tag.remove(); flower.remove(); }, 2000);
+            }, 2000);
+        });
+
+        // منطق الزرار (النور وفتح الفيديو)
+        const mainBtn = document.getElementById('main-btn');
+        mainBtn.addEventListener('click', () => {
+            // تأخير بسيط عشان تلحق تشوف تأثير النور (Pulse)
+            setTimeout(() => {
+                document.getElementById('video-overlay').style.display = 'flex';
+            }, 300);
+        });
+
+        function closeVideo() {
+            document.getElementById('video-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
